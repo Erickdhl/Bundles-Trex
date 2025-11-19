@@ -1,0 +1,140 @@
+/* Fuente base para el calendario */
+.cal {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Inter, Arial, sans-serif;
+}
+
+/* Head */
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal__head__btn__nav {
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+  padding: 8px 9px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cal__head__title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+/* Body */
+.cal__body {
+  min-width: 640px;
+  margin: 0 4%;
+}
+
+/* Semana */
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #000000;
+}
+
+.day-name {
+  text-align: center;
+}
+
+/* Mes (grilla de días) */
+.cal-month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* Día */
+.cal-day {
+    position: relative;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 5px 6px;
+    min-height: 21px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    outline: none;
+    cursor: pointer;
+    border-color: #e5e7eb;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-day.is-disabled {
+  background: #f9fafb;
+  color: #9ca3af;
+  cursor: default;
+}
+
+.cal-day.is-selected {
+  border-color: #0064f4;
+}
+
+.cal-day__point {
+    position: absolute;
+    top: 1px;
+    left: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #16a34a;
+    margin: 4px 4px;
+}
+
+.cal-day__number {
+  display: block;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.cal-day__availability {
+  display: block;
+  text-align: center;
+  line-height: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: oklch(0.723 0.219 149.579);
+}
+
+.cal-day__availability.muted {
+  color: #9ca3af;
+}
+
+/* Leyenda */
+.cal__legend {
+  border-top: 1px dashed #e5e7eb;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.cal__legend__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal__legend__dot circle {
+  fill: #16a34a;
+}
+
+.cal__legend__text {
+  font-size: 12px;
+}
+
+/* Loading */
+.cal__loading {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}

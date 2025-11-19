@@ -1,0 +1,185 @@
+/* Alert */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid #fde68a;      /* yellow-200 */
+  background: #fffbeb;            /* yellow-50 */
+}
+.alert-icon {
+  color: #f59e0b;                  /* yellow-500 */
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.alert-title {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: #92400e;                  /* yellow-800 */
+}
+.alert-text {
+  margin: 4px 0 0 0;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #a16207;                  /* yellow-700 */
+}
+
+/* Stack separador entre viajeros */
+.stack-24 {
+  display: grid;
+  gap: 24px;
+}
+
+/* Tarjeta de viajero */
+.traveler-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+}
+.traveler-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.badge {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: #212529;
+  color: #fff;
+  font-size: 12px;
+}
+.h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Grid 2 columnas */
+.grid-2 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Fecha de nacimiento */
+.dob-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr 100px;
+  gap: 8px;
+}
+
+/* Restricciones de comida */
+.food .radio-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+.radio-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.food-details {
+  margin-top: 8px;
+}
+
+/* Extras */
+.extras-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 12px;
+}
+.h5 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.extras-list {
+  display: grid;
+  gap: 8px;
+}
+.extras-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.extras-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.extras-price .muted {
+  color: #6b7280; /* gray-500 */
+}
+
+/* Tarjeta de contacto */
+.contact-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px 20px;
+  margin-top: 16px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.muted-p {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  color: #374151; /* gray-700 */
+}
+
+/* Grid 2 columnas (espaciado más amplio) */
+.grid-2-wide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+.field-block {
+  display: grid;
+  gap: 8px;
+}
+
+/* Código + teléfono */
+.code-phone-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.code-select select {
+  width: 160px;
+}
+.phone-input {
+  flex: 1;
+}
+
+/* Textarea */
+.textarea {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+  resize: vertical;
+  min-height: 90px;
+  font: inherit;
+}

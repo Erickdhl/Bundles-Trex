@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Build / producción
+dist/
+build/
+.next/
+out/
+
+# Archivos temporales del bundler
+.eslintcache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de entorno
+#.env
+#.env.local
+#.env.*.local
+
+# Editor / Sistema
+.DS_Store
+Thumbs.db
+
+# VSCode config
+.vscode/
+
+# Coverage / pruebas
+coverage/
+
+# Cache
+.cache/

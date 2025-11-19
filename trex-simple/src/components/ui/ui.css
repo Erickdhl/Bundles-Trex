@@ -1,0 +1,67 @@
+/* ====== Label ====== */
+.ui-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* ====== Input ====== */
+.ui-input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* ====== Textarea ====== */
+.ui-textarea {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  min-height: 80px;
+  outline: none;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+/* ====== Row ====== */
+.ui-row {
+  display: grid;
+  gap: 8px;
+}
+
+/* ====== Actions ====== */
+.ui-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+/* ====== Button ====== */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Variantes (equivalentes a tus estilos inline previos) */
+.ui-btn--primary {
+  background: #111;
+  color: #fff;
+}
+
+.ui-btn--secondary {
+  background: #f3f4f6;
+  color: #111;
+}

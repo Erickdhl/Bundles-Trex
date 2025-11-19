@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>trex_availability_machupicchu (dev)</title>
+  </head>
+  <body>
+    <!-- 1) Simulación de drupalSettings (puedes cambiar 'es' por 'en') -->
+    <script>
+    window.drupalSettings = {
+        path: { currentLanguage: 'es' },
+        trexAvailability: {
+        low: 20,
+        mid: 80,
+        endYear: 2026,
+        defaultAvailability: 200, 
+        times: ["07:00 AM","09:00 AM"]   // ← usa los labels reales de tu API
+        }
+    };
+    </script>
+
+    <!-- 2) Maquetado similar a tu Twig -->
+    <div class="mpc-card card">
+      <div class="mpc-nav">
+        <button type="button" class="cal__head__btn__nav mpc-prev" aria-label="Previous month">◀</button>
+        <h3 class="mpc-month-title"></h3>
+        <button type="button" class="cal__head__btn__nav mpc-next" aria-label="Next month">▶</button>
+      </div>
+
+      <div class="mpc-time-switch" role="group" aria-label="Select time"></div>
+      <div class="mpc-week-head"></div>
+
+      <!-- 3) Punto de montaje DEV (#root). Estos data-* simulan los del Twig -->
+      <!--    🔀 Cambia data-api a:
+              - /mock/unique.json   => modo SIN horarios
+              - /mock/timed.json    => modo CON horarios (y descomenta 'times' arriba)
+      -->
+      <div id="mpc-calendar" class="mpc-calendar"
+           data-api="http://127.0.0.1:5000/public/availability"
+           data-public-key="rxfbcntoibjzq3gwtet7adzahukhoivx"
+           data-route-id="13"
+           data-place-id="1"
+           data-place-data-url="{{ place_data_url }}"
+           data-year="2025"
+           data-month="11">
+      </div>
+
+      <div class="mpc-legend" role="list" aria-label="Availability legend">
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch high" aria-hidden="true"></span>
+          <span class="mpc-legend__label">High availability</span>
+        </div>
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch low" aria-hidden="true"></span>
+          <span class="mpc-legend__label">Low availability</span>
+        </div>
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch soldout" aria-hidden="true"></span>
+          <span class="mpc-legend__label">Sold out</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4) Entrada de Vite -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

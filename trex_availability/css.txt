@@ -1,0 +1,179 @@
+/* === PEGADO DE TU CSS === */
+.mpc-nav { display: flex; align-items:center; gap:8px; margin-bottom:8px; justify-content: space-between;}
+.mpc-nav-btn { background:#e5e7eb; border:1px solid #d1d5db; padding:6px 10px; border-radius:6px; cursor:pointer; }
+.mpc-nav-btn:disabled { opacity:.5; cursor:not-allowed; }
+.mpc-time-switch { 
+    display:flex; 
+    justify-content:center; 
+    /*gap:20px;*/
+    padding: 0 7% 17px 7%;
+    gap: 12px 16px;
+    flex-wrap: wrap;
+}
+.mpc-time-btn { 
+  border:1px solid #e5e7eb; 
+  background:#f3f4f6; 
+  border-radius:999px; 
+  padding:6px 12px; 
+  cursor:pointer;
+  min-width: 108px;
+  font-size: 17px;
+}
+.mpc-time-btn.is-active { background:#111827; color:#fff; border-color:#111827; }
+
+.mpc-month-title { 
+    font-weight:600; 
+    margin:12px 0 6px;
+    text-align: center;
+    }
+.mpc-week-head { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:8px; padding: 0 7%; }
+.mpc-week-head .cell.head { background:#f3f4f6; border:1px solid #e5e7eb; border-radius:8px; padding:4px 0; text-align:center; font-weight:600; }
+
+.mpc-calendar.loading { opacity:.75; }
+.mpc-grid { 
+  display:grid; 
+  grid-template-columns: repeat(7, minmax(0,1fr));
+  gap:8px; 
+  padding: 0 7%; 
+}
+.mpc-grid .cell { 
+    border:1px solid #e5e7eb; 
+    border-radius:10px; 
+    padding:3px 14px; 
+    background:#fff; 
+    /*min-height:58px;*/ 
+}
+.mpc-grid .cell.empty { background:#f9fafb; border-style:dashed; }
+.mpc-grid .cell.day { 
+    display:flex; 
+    flex-direction:column; 
+    /*gap:6px;*/
+    text-align:left; 
+}
+.mpc-grid .cell.day.can-go { 
+    /* cursor:pointer; */
+    cursor:default;
+}
+.mpc-grid .cell.day .num { font-weight:600; }
+.mpc-grid .cell.day .val { font-size:14px; opacity:.9; text-align: end;}
+
+/* estados #e5d013*/
+.mpc-grid .cell.day.high { outline: 2px solid #1388cf; background-color: #1388cf14; }
+.mpc-grid .cell.day.mid  { outline: 2px solid #1388cf; background-color: #1388cf14; }
+.mpc-grid .cell.day.low  { outline: 2px solid #f30a46b0; background-color: #f30a4617; }
+.mpc-grid .cell.day.soldout { opacity:.55; }
+
+.cal__head__btn__nav{
+  display:inline-flex;           
+  align-items:center;
+  justify-content:center;
+  width:40px;                    
+  height:36px;                   
+  padding:0;                     
+  border:1px solid #00005a;
+  border-radius:5px;
+  background: #f9fafb;
+  cursor:pointer;
+  box-sizing:border-box;
+}
+svg {
+    color: #00005a;
+}
+
+.mpc-card.card{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.05);
+  /*box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 8px 24px rgba(0,0,0,.06);*/
+  max-width:920px;            
+  margin:24px auto;           
+  padding:16px 20px 20px;
+  box-sizing:border-box;
+}
+
+
+/* Contenedores */
+.mpc-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  justify-content: space-evenly;   /* cambia a flex-end si la quieres a la derecha */
+  align-items:center;
+  margin-top:10px;
+  padding-top: 22px;
+}
+.mpc-legend__item{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:.9rem;
+  color:#374151;
+}
+
+/* Swatch con contorno (coincide con tus outlines) */
+.mpc-legend__swatch{
+  width:18px;
+  height:14px;
+  border-radius:6px;
+  box-sizing:border-box;
+}
+
+/* Mapea los colores a tus clases existentes */
+.mpc-legend__swatch.high{    border:2px solid #1388cf; background-color: #1388cf14; }  /* igual a .cell.day.high */
+.mpc-legend__swatch.mid{     border:2px solid #e5d013; }  /* igual a .cell.day.mid  */
+.mpc-legend__swatch.low{     border:2px solid #f30a46b0; background-color: #f30a4617; } /* igual a .cell.day.low  */
+/* Sold out: representa “deshabilitado” */
+.mpc-legend__swatch.soldout{
+  border:2px solid #e5e7eb;
+  background:#f3f4f6;          /* gris clarito */
+  opacity:.7;
+}
+
+.mpc-heading.align-left   { text-align: left; }
+.mpc-heading.align-center { text-align: center; }
+.mpc-heading.align-right  { text-align: right; }
+
+button.cell.day.unknown { opacity: .55; }
+
+@media (max-width:640px){
+  .mpc-legend{ gap:8px 12px; }
+  .mpc-legend__swatch{ width:16px; height:12px; border-radius:5px; }
+  .mpc-legend__item{ font-size:.85rem; }
+  .mpc-time-switch { 
+    padding: 0px 0px 15px 0px;
+    gap: 10px 16px;
+  }
+  .mpc-week-head {
+    padding: 0px 0px;
+    gap: 6px;
+  }
+  .mpc-grid {
+    padding: 0px 0px;
+    gap: 6px;
+  }
+
+  .mpc-grid .cell {
+    border-radius: 5px;
+    padding: 0px 0px;
+  }
+  .mpc-week-head .cell.head {
+    font-size: 12px;
+  }
+  .mpc-grid .cell.day .num {
+    text-align: center;
+    font-size: 13px;
+  }
+  .mpc-grid .cell.day .val {
+    text-align: center;
+    font-size:12px;
+  }
+  .mpc-week-head .cell.head {
+    border-radius: 5px;
+  }
+  .mpc-time-btn {
+    font-size: 13px;
+    padding: 5px 12px;
+    min-width: 90px;
+  }
+}

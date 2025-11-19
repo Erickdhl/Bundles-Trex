@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>trex-availability-machupicchu – variante con filtros (dev)</title>
+  </head>
+  <body>
+    <!-- 1) Simulación de drupalSettings para esta variante -->
+    <script>
+      window.drupalSettings = {
+        path: { currentLanguage: 'en' },
+        // Esta variante prioriza trexAvailabilityMachupicchu; si no lo pones,
+        // usa trexAvailability. Puedes duplicar valores si quieres:
+        trexAvailabilityMachupicchu: {
+          low: 20,
+          mid: 80,
+          //startYear: 2025,
+          endYear: 2026,
+          defaultAvailability: 200,
+          // Si tu API es por horarios, agrega los labels EXACTOS:
+          //times: ["07:00 AM", "09:00 AM"]
+        }
+        // trexAvailability: { ... } // opcional (fallback)
+      };
+    </script>
+
+    <!-- 2) Maquetado igual a tu Twig (incluye filtros) -->
+    <div class="mpc-card card">
+      <!-- Filtros -->
+      <div class="mpc-filters" data-role="filters">
+        <div class="mpc-filter">
+          <label for="mpc-circuit-select">Circuito</label>
+          <select id="mpc-circuit-select" class="mpc-select">
+            <option value="">Selecciona un circuito</option>
+          </select>
+        </div>
+        <div class="mpc-filter">
+          <label for="mpc-route-select">Ruta</label>
+          <select id="mpc-route-select" class="mpc-select" disabled>
+            <option value="">Selecciona una ruta</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Nav mes -->
+      <div class="mpc-nav">
+        <button type="button" class="cal__head__btn__nav mpc-prev" aria-label="Mes anterior">◀</button>
+        <h3 class="mpc-month-title"></h3>
+        <button type="button" class="cal__head__btn__nav mpc-next" aria-label="Mes siguiente">▶</button>
+      </div>
+
+      <!-- Switch horarios -->
+      <div class="mpc-time-switch" role="group" aria-label="Selecciona un horario"></div>
+
+      <!-- Cabecera semana -->
+      <div class="mpc-week-head"></div>
+
+      <!-- 3) Punto de montaje: MISMO id que en Twig -->
+      <!--    Ajusta data-api con tu backend real.
+              data-place-data-url te permite cambiar el endpoint de circuitos/rutas sin tocar código. -->
+      <!-- data-route-id="13" quitamos -->
+      <!-- data-place-id="1" quitamos  -->
+      <div id="mpc-calendar"
+           class="mpc-calendar"
+           data-api="http://127.0.0.1:5000/public/availability"
+           data-public-key="rxfbcntoibjzq3gwtet7adzahukhoivx"
+           data-place-data-url="http://127.0.0.1:5000/public/places/1"
+           data-year="2025"
+           data-month="11">
+      </div>
+
+      <!-- Leyenda -->
+      <div class="mpc-legend" role="list" aria-label="Leyenda de disponibilidad">
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch high" aria-hidden="true"></span>
+          <span class="mpc-legend__label">Alta</span>
+        </div>
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch low" aria-hidden="true"></span>
+          <span class="mpc-legend__label">Baja</span>
+        </div>
+        <div class="mpc-legend__item" role="listitem">
+          <span class="mpc-legend__swatch soldout" aria-hidden="true"></span>
+          <span class="mpc-legend__label">Agotado</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4) Entrada de Vite -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
