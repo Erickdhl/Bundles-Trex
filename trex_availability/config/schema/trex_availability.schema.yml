@@ -1,0 +1,16 @@
+trex_availability.settings:
+  type: config_object
+  label: 'Trex Availability settings'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Enabled'
+    api_url:
+      type: string
+      label: 'API URL'
+    public_key:
+      type: string
+      label: 'Public key'
+    place_data_url:
+      type: string
+      label: 'Place data URL'

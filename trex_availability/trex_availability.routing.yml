@@ -1,0 +1,7 @@
+trex_availability.settings:
+  path: '/admin/config/trex_availability/settings'
+  defaults:
+    _form: '\Drupal\trex_availability\Form\TrexAvailabilitySettingsForm'
+    _title: 'Trex Availability'
+  requirements:
+    _permission: 'administer site configuration'

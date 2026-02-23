@@ -1,0 +1,5 @@
+name: 'Trex Availability'
+type: module
+description: 'Calendario de disponibilidad en tiempo real'
+core_version_requirement: '^10 || ^11'
+package: 'TreXperience'

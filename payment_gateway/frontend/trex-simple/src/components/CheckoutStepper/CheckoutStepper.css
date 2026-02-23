@@ -1,0 +1,127 @@
+/* Contenedor principal (reemplaza max-w-[1200px] mx-auto lg:px-4 pt-5) */
+.checkout-stepper-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 29px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (min-width: 1024px) {
+  .checkout-stepper-wrap {
+    padding-left: 16px; /* equivalente a lg:px-4 */
+    padding-right: 16px;
+  }
+}
+
+/* Lista del stepper */
+.stepper {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+/* Línea de progreso de fondo (antes era un <div> con estilos inline) */
+.track {
+  position: absolute;
+  top: 12px;
+  left: 16.6%;
+  right: 16.6%;
+  height: 1px;
+  background: rgb(186, 186, 192);
+  z-index: 0;
+}
+
+/* Cada fase */
+.phase {
+  position: relative;
+  width: 33.3333%;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Contenido de la fase */
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Estados de interacción (equivalentes a los inline styles previos) */
+.phase.pending.is-disabled .info {
+  cursor: not-allowed;
+  user-select: none;
+}
+.phase.active .info {
+  cursor: default;
+}
+
+.phase.pending.is-disabled.completed .info {
+    cursor: pointer;
+    user-select: none;
+}
+
+.phase.completed .info {
+  cursor: pointer;
+}
+
+/* Círculo del número / check */
+.circle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  background-color: #eaeaeb; /* por defecto (pendiente) */
+  color: rgb(186, 186, 192);
+}
+
+/* Activo y completado cambian color de fondo y texto */
+.phase.active .circle,
+.phase.completed .circle {
+  background-color: #19519F;
+  color: #fff;
+}
+
+/* Ícono de check */
+.check-icon {
+  display: block;
+}
+
+/* Etiqueta de la fase */
+.phase-label {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgb(186, 186, 192);
+  text-align: center;
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.phase.active .phase-label {
+  font-weight: 600;
+  color: #000000;
+}
+
+.phase.completed .phase-label {
+  color: #19519F;
+  text-decoration: underline;
+}
+
+/* Media query que antes se inyectaba vía useEffect */
+@media screen and (min-width: 958px) {
+  .stepper .phase-label {
+    font-size: 16px;
+  }
+}

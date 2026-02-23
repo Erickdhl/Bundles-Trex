@@ -53,6 +53,10 @@
   margin: auto;
 }
 
+.mpc-heading.mpc-align-left{ text-align:left; }
+.mpc-heading.mpc-align-center{ text-align:center; }
+.mpc-heading.mpc-align-right{ text-align:right; }
+
 @media (max-width: 420px){
   .mpc-card.card{ padding: 12px; }
 }

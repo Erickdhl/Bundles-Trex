@@ -1,0 +1,92 @@
+{# Alineacion: se espera que la variable "alignment" venga como 'none' | 'left' | 'center' | 'right'. #}
+{% set align_class = (alignment in ['left','center','right']) ? ' mpc-align-' ~ alignment : '' %}
+
+{% if heading %}
+  <h2 class="mpc-heading{{ align_class }}">{{ heading }}</h2>
+{% endif %}
+
+{% if description %}
+  <p class="mpc-desc">{{ description }}</p>
+{% endif %}
+
+<div class="mpc-card card">
+  {% if use_selectors %}
+    <div class="mpc-filters" data-role="filters">
+      <div class="mpc-filter">
+        <label for="mpc-circuit-select">{{ 'Circuit'|t }}</label>
+        <select id="mpc-circuit-select" class="mpc-select" aria-busy="true" disabled>
+          <option value="" selected disabled hidden></option>
+        </select>
+      </div>
+      <div class="mpc-filter">
+        <label for="mpc-route-select">{{ 'Route'|t }}</label>
+        <select id="mpc-route-select" class="mpc-select" aria-busy="true" disabled>
+          <option value="" selected disabled hidden></option>
+        </select>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mpc-nav">
+    <button type="button"
+            class="cal__head__btn__nav mpc-prev"
+            aria-label="{{ 'Previous month'|t }}">
+      <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20" fill="none"
+           viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+      </svg>
+    </button>
+
+    <h3 class="mpc-month-title"></h3>
+
+    <button type="button"
+            class="cal__head__btn__nav mpc-next"
+            aria-label="{{ 'Next month'|t }}">
+      <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20" fill="none"
+           viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mpc-time-switch" role="group" aria-label="{{ 'Select time'|t }}"></div>
+
+  <div class="mpc-week-head"></div>
+
+  <div id="mpc-calendar"
+       class="mpc-calendar"
+       data-api="{{ api }}"
+       data-public-key="{{ public_key }}"
+       data-use-selectors="{{ use_selectors ? '1' : '0' }}"
+       {% if use_selectors %}
+         data-place-data-url="{{ place_data_url }}"
+       {% else %}
+         data-route-id="{{ route_id }}"
+         data-place-id="{{ place_id }}"
+       {% endif %}
+       data-year="{{ year }}"
+       data-month="{{ month }}">
+  </div>
+
+  <div class="mpc-legend" role="list" aria-label="{{ 'Availability legend'|t }}">
+    <div class="mpc-legend__item" role="listitem">
+      <span class="mpc-legend__swatch high" aria-hidden="true"></span>
+      <span class="mpc-legend__label">{{ labels.high }}</span>
+    </div>
+    {#
+    <div class="mpc-legend__item" role="listitem">
+      <span class="mpc-legend__swatch mid" aria-hidden="true"></span>
+      <span class="mpc-legend__label">{{ 'Medium availability'|t }}</span>
+    </div>
+    #}
+    <div class="mpc-legend__item" role="listitem">
+      <span class="mpc-legend__swatch low" aria-hidden="true"></span>
+      <span class="mpc-legend__label">{{ labels.low }}</span>
+    </div>
+    <div class="mpc-legend__item" role="listitem">
+      <span class="mpc-legend__swatch soldout" aria-hidden="true"></span>
+      <span class="mpc-legend__label">{{ labels.soldout }}</span>
+    </div>
+  </div>
+</div>
+

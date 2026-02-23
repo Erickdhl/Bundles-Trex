@@ -1,0 +1,145 @@
+/* Tarjetas genéricas */
+.card {
+  padding: 25px 25px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.card > *:only-child {
+  margin-bottom: 13px;
+}
+
+/* Encabezado de tarjeta */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Badge de paso */
+.step-badge {
+  background: #212529;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* Espaciado superior reutilizable */
+.mt-12 {
+  margin-top: 15px;
+}
+
+/* Texto tenue */
+.muted {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* Línea con botones y número */
+.row-center {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Botón redondo +/- */
+.round-btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: inherit;
+  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.round-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Número de viajeros */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+}
+
+/* Grid de cards de servicio */
+.service-grid {
+  margin-top: 12px;
+  display: grid;
+  gap: 18px;
+}
+
+/* Card de servicio (seleccionable) */
+.service-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db; /* default */
+  background: #fff;
+  cursor: pointer;
+}
+.service-card.selected {
+  border-color: #19519F; /* seleccionado */
+}
+
+.service-divider {
+    display: flex;
+    column-gap: 9px;
+}
+
+/* Lado izquierdo (radio + textos) */
+.service-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Lado derecho (precio) */
+.service-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Textos de servicio */
+.service-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+.service-sub {
+  color: #6b7280;
+  display: inline-flex;
+  align-items: center; 
+  font-size: 13px;
+}
+
+/* Precio */
+.price {
+  font-size: 14px;
+  font-weight: 600;
+}
+.price-sub {
+  font-size: 12px;
+  color: #6b7280;
+}

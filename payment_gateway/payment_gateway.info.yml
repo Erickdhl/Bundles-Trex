@@ -1,0 +1,8 @@
+name: 'Payment Gateway'
+type: module
+description: 'Booking button and clean payment route showing tour title.'
+package: Custom
+core_version_requirement: ^9 || ^10 || ^11
+dependencies:
+  - drupal:node
+

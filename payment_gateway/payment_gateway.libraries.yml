@@ -1,0 +1,12 @@
+react_bundle:
+  version: 1.0.0
+  js:
+    js/bundle.js:
+      attributes:
+        defer: true
+  css:
+    theme:
+      css/bundle.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

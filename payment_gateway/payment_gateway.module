@@ -1,0 +1,33 @@
+<?php
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_entity_view().
+ */
+function payment_gateway_entity_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode) {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+
+  // Only for the pagina_paquete_tour content type.
+  if ($entity->bundle() !== 'pagina_paquete_tour') {
+    return;
+  }
+
+  // Only show on full node view to avoid duplicates in teasers or listings.
+  if ($view_mode !== 'full') {
+    return;
+  }
+
+  // Render a minimal form that stores the nid and redirects to /payment-gateway.
+  $form = \Drupal::formBuilder()->getForm('\\Drupal\\payment_gateway\\Form\\BookNowRedirectForm', $entity->id());
+
+  $build['payment_gateway_book_now'] = [
+    '#type' => 'container',
+    '#attributes' => ['class' => ['payment-gateway-book-now']],
+    'form' => $form,
+    '#weight' => 100,
+  ];
+}

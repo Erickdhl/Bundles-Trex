@@ -1,0 +1,6 @@
+trex_availability.settings:
+  title: 'Trex Availability'
+  description: 'Settings for Trex Availability.'
+  route_name: trex_availability.settings
+  parent: system.admin_config
+  weight: 100

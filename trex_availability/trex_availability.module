@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function trex_availability_theme(array $existing, $type, $theme, $path): array {
+  return [
+    'trex_availability' => [
+      // Variables disponibles en el Twig:
+      'variables' => [
+        'public_key' => NULL,
+        'route_id'   => NULL,
+        'place_id'   => NULL,
+        'api'        => NULL,
+        'year'       => NULL,
+        'month'      => NULL,
+        'heading'    => NULL,
+        'description'=> NULL,
+        'alignment'  => 'none',
+        'labels'     => [],
+        'use_selectors' => FALSE,
+        'place_data_url' => NULL,
+      ],
+      // Nombre del archivo twig SIN extensión:
+      'template' => 'trex-availability',
+      // Usa el $path que ya te da Drupal y apunta a /templates.
+      'path' => $path . '/templates',
+    ],
+  ];
+}
+

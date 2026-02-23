@@ -1,0 +1,8 @@
+payment_gateway.form:
+  path: '/payment-gateway'
+  defaults:
+    _form: '\Drupal\payment_gateway\Form\PaymentForm'
+    _title: 'Payment gateway'
+  requirements:
+    _permission: 'access content'
+
