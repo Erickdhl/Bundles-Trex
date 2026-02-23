@@ -1,0 +1,142 @@
+<?php
+
+use Drupal\Core\File\FileSystemInterface;
+
+/**
+ * @file
+ * Install, update and uninstall functions for the blog_creator module.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function blog_creator_schema() {
+  $schema = [];
+
+  // Tabla para la cola de blogs.
+  $schema['blog_program_queue'] = [
+    'description' => 'Table storing scheduled blog topics.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key, autoincrement.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'topic' => [
+        'description' => 'Topic title.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'keywords' => [
+        'description' => 'Associated keywords.',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+      ],
+      'author' => [
+        'description' => 'UID of author.',
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'created' => [
+        'description' => 'Creation timestamp.',
+        'type' => 'int',
+        'not null' => TRUE,
+      ],
+      'executed' => [
+        'description' => 'Execution status: 0 pending, 1 done.',
+        'type' => 'int',
+        'size' => 'tiny',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'weight' => [
+        'description' => 'Manual ordering weight.',
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  // Tabla para almacenar la configuración de días y hora.
+  $schema['blog_creator_schedule'] = [
+    'description' => 'Table storing schedule configuration for the blog queue.',
+    'fields' => [
+      'id' => [
+        'description' => 'Primary key: config record id.',
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'days' => [
+        'description' => 'CSV list of execution days (e.g., "monday,thursday").',
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'hour' => [
+        'description' => 'Execution hour in HH:00 format or "none" for disabled.',
+        'type' => 'varchar',
+        'length' => 5,
+        'not null' => TRUE,
+        'default' => 'none',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}
+
+/**
+ * Implements hook_install().
+ */
+function blog_creator_install() {
+  // Crear las carpetas necesarias en sites/default/files/.
+  $fs = \Drupal::service('file_system');
+  $dirs = [
+    'blog_creator',
+    'blog_images',
+  ];
+  
+  foreach ($dirs as $subdir) {
+    $uri = 'public://' . $subdir;
+    $fs->prepareDirectory(
+      $uri,
+      FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS 
+    );
+  }
+  
+  // Insertar registro default en la tabla de configuración.
+  \Drupal::database()
+    ->insert('blog_creator_schedule')
+    ->fields([
+      // Sin días seleccionados.
+      'days' => '',
+      // Hora deshabilitada por defecto.
+      'hour' => 'none',
+    ])
+    ->execute();
+}
+
+/**
+ * Implements hook_uninstall().
+ * elimina el permiso de los roles y desasocia del los usuarios.
+ */
+function blog_creator_uninstall() {
+  // Carga todos los roles.
+  $roles = \Drupal\user\Entity\Role::loadMultiple();
+  foreach ($roles as $role) {
+    // Si el rol tenía nuestro permiso, lo revocamos.
+    if ($role->hasPermission('administer blog creator settings')) {
+      $role->revokePermission('administer blog creator settings');
+      $role->save();
+    }
+  }
+}

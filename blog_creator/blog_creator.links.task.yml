@@ -1,0 +1,39 @@
+# Pestañas principales (nivel 1) — SIEMPRE visibles
+blog_creator.generate:
+  title: 'Generate Blog'
+  route_name: blog_creator.generate
+  base_route: blog_creator.dashboard
+
+blog_creator.program:
+  title: 'Program Blog'
+  route_name: blog_creator.program
+  base_route: blog_creator.dashboard
+
+blog_creator.config:
+  title: 'Configuration'
+  route_name: blog_creator.config
+  base_route: blog_creator.dashboard
+
+# Subpestañas de “Generate Blog” (nivel 2) — solo cuando estés en rutas bajo blog_creator.program
+
+blog_creator.program.list:
+  title: 'Topic Programming'
+  route_name: blog_creator.program.list
+  base_route: blog_creator.program
+
+blog_creator.program.settings:
+  title: 'Settings'
+  route_name: blog_creator.program.settings
+  base_route: blog_creator.program
+
+# Subpestañas de “Program Blog” (nivel 2) — solo cuando estés en rutas bajo blog_creator.program
+
+blog_creator.generate.add:
+  title: 'Add Blog'
+  route_name: blog_creator.generate.add
+  base_route: blog_creator.generate
+
+blog_creator.generate.details:
+  title: 'Details'
+  route_name: blog_creator.generate.details
+  base_route: blog_creator.generate

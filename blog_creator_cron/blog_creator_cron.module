@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * Implements hook_cron().
+ */
+function blog_creator_cron_cron() {
+  \Drupal::logger('blog_creator_cron')->notice('Inicio de ejecución de cron en blog_creator_cron_nuevo.');
+
+  // Recupera la última ejecución (por defecto 0).
+  $last_run = \Drupal::state()->get('blog_creator_cron.last_run', 0);
+  // Define el intervalo en segundos (por ejemplo, 30 minutos).
+  $interval = 72 * 60 * 60; // 1 dia o 24 horas  -> 72 * 60 * 60;
+  if (time() >= ($last_run + $interval)) {
+    // Llama al servicio definido en este módulo para procesar el archivo.
+    \Drupal::service('blog_creator_cron.manager')->processBlogFile();
+
+    // Actualiza el estado con la hora actual.
+    \Drupal::state()->set('blog_creator_cron.last_run', time());
+    \Drupal::logger('blog_creator_cron')->notice('Cron ejecutado exitosamente. Estado actualizado a @time.', ['@time' => date('Y-m-d H:i:s', time())]);
+  }
+  else {
+    \Drupal::logger('blog_creator_cron')->notice('Cron no ejecutado. Última ejecución: @time. Intervalo de espera no cumplido.', ['@time' => date('Y-m-d H:i:s', $last_run)]);
+  }
+
+  \Drupal::logger('blog_creator_cron')->notice('Fin de ejecución de cron en blog_creator_cron.');
+}

@@ -1,0 +1,72 @@
+{# modules/custom/blog_creator/templates/blog-creator-list.html.twig #}
+
+{{ attach_library('blog_creator/blog_creator') }}
+
+{# Botón para abrir el formulario “Añadir tema” en modal AJAX #}
+<div class="blog-creator-header">
+  <a
+    href="{{ path('blog_creator.add_topic') }}"
+    class="button use-ajax"
+    data-dialog-type="modal"
+    data-dialog-options='{"width":600}'
+  >
+    {{ 'Add theme'|t }}
+  </a>
+</div>
+
+<div id="blog-creator-table-wrapper">
+  <table id="blog-creator-table">
+    <thead>
+      <tr>
+        <th>{{ 'Topic'|t }}</th>
+        <th>{{ 'Keywords'|t }}</th>
+        <th>{{ 'Author'|t }}</th>
+        <th>{{ 'Created'|t }}</th>
+        <th>{{ 'Actions'|t }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for topic in topics %}
+        <tr data-id="{{ topic.id }}">
+          <td>{{ topic.topic }}</td>
+          <td>{{ topic.keywords }}</td>
+          <td>{{ topic.name }}</td>
+          <td>{{ topic.created|date('Y-m-d H:i') }}</td>
+          <td>
+            <button type="button" class="button mover btn-draggable">
+              {{ 'Move'|t }}
+            </button>
+            {# Enlace AJAX para abrir la edicion #}
+            <a
+              href="{{ path('blog_creator.edit_topic', { 'id': topic.id }) }}"
+              class="button use-ajax"
+              data-dialog-type="modal"
+              data-dialog-options='{"width":600}'
+            >
+              {{ 'Edit'|t }}
+            </a>
+            {# Enlace AJAX para abrir el confirm form de eliminación #}
+            <a
+              href="{{ path('blog_creator.delete_confirm', { 'id': topic.id }) }}"
+              class="button use-ajax"
+              data-dialog-type="modal"
+              data-dialog-options='{"width":400}'
+            >
+              {{ 'Delete'|t }}
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if has_more %}
+    <button
+      id="load-more"
+      data-offset="{{ offset + topics|length }}"
+      data-limit="{{ limit }}"
+    >
+      {{ 'Cargar más'|t }}
+    </button>
+  {% endif %}
+</div>

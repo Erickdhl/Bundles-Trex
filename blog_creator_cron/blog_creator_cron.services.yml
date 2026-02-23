@@ -1,0 +1,19 @@
+services:
+  blog_creator_cron.manager:
+    class: Drupal\blog_creator_cron\BlogCreatorCronManager
+    arguments: []
+  blog_creator_cron.openai_generator:
+    class: Drupal\blog_creator_cron\BlogOpenAiGenerator
+    arguments: []
+  blog_creator_cron.blog_image_generator:
+    class: Drupal\blog_creator_cron\BlogImageGenerator
+    arguments: []
+  blog_creator_cron.image_generator_dalle:
+    class: Drupal\blog_creator_cron\ImageGenerateDalle
+    arguments: []
+  blog_creator_cron.image_generator_default:
+    class: Drupal\blog_creator_cron\ImageGenerateDefault
+    arguments: []
+  blog_creator_cron.image_generator_pexels:
+    class: Drupal\blog_creator_cron\ImageGeneratePexels
+    arguments: []

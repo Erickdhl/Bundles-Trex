@@ -1,0 +1,4 @@
+administer blog creator settings:
+  title: 'Administrar configuración de Blog Creator'
+  description: 'Permite ver y editar los ajustes del módulo Blog Creator'
+  restrict: FALSE

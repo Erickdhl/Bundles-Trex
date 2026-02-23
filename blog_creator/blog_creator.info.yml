@@ -1,0 +1,12 @@
+name: 'Blog Creator'
+type: module
+description: 'Módulo que crea contenido de blogs inemdiatos y programados en el sitio'
+core_version_requirement: ^10
+package: Custom
+dependencies:
+  - node
+  - user
+  - taxonomy
+  - path
+  - file
+  - paragraphs

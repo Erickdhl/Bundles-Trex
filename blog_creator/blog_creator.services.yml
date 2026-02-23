@@ -1,0 +1,43 @@
+services:
+  blog_creator.manager:
+    class: Drupal\blog_creator\BlogCreatorManager
+    arguments:
+      - '@database'        # Para el parámetro Connection $database
+      - '@logger.factory'  # Para el parámetro LoggerChannelFactoryInterface $logger_factory
+
+  blog_creator.validator:
+    class: Drupal\blog_creator\BlogCreatorValidator
+    arguments:
+      - '@database'        # Para el parámetro Connection $database
+      - '@logger.factory'  # Para el parámetro LoggerChannelFactoryInterface $logger_factory
+
+  blog_creator.openai_generator:
+    class: Drupal\blog_creator\BlogCreatorOpenAiGenerator
+    arguments:
+      - '@config.factory'  # Para el parámetro ConfigFactoryInterface $config_factory
+
+  blog_creator.parafrase_generator:
+    class: Drupal\blog_creator\BlogCreatorParafraseGenerator
+    arguments:
+      - '@config.factory'  # Para el parámetro ConfigFactoryInterface $config_factory
+  
+  blog_creator.blog_image_generator:
+    class: Drupal\blog_creator\BlogCreatorImageGenerator
+    arguments: []
+
+  blog_creator.image_generator_dalle:
+    class: Drupal\blog_creator\ImageGenerateDalle
+    arguments: []
+
+  blog_creator.image_generator_default:
+    class: Drupal\blog_creator\ImageGenerateDefault
+    arguments: []
+
+  blog_creator.image_generator_pexels:
+    class: Drupal\blog_creator\ImageGeneratePexels
+    arguments: []
+
+  blog_creator.external_database:
+    class: Drupal\blog_creator\ExternalDatabase
+    arguments:
+      - '@logger.factory'  # Para el parámetro LoggerChannelFactoryInterface $logger_factory

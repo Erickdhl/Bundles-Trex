@@ -1,0 +1,133 @@
+# Ruta base: muestra siempre las pestañas principales y redirige a Generate
+blog_creator.dashboard:
+  path: '/admin/config/blog-creator'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'Blog Creator'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+# Pestañas principales (siempre visibles)
+blog_creator.generate:
+  path: '/admin/config/blog-creator/generate'
+  defaults:
+    _title: 'Generate Blog'
+    _controller: '\Drupal\blog_creator\Controller\BlogCreatorController::redirectToAdd'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+blog_creator.program:
+  path: '/admin/config/blog-creator/program'
+  defaults:
+    _title: 'Program Blog'
+    _controller: '\Drupal\blog_creator\Controller\ProgramBlogController::redirectToAdd'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+blog_creator.config:
+  path: '/admin/config/blog-creator/configuration'
+  defaults:
+    _title: 'Configuration'
+    _form: '\Drupal\blog_creator\Form\BlogCreatorSettingsForm'
+  requirements:
+    _permission: 'administer site configuration'
+
+# Subpestañas de Program Blog (solo visibles dentro de program)
+
+blog_creator.program.list:
+  path: '/admin/config/blog-creator/program/list'
+  defaults:
+    _title: 'Topic Programming'
+    _controller: '\Drupal\blog_creator\Controller\ProgramBlogTopicProgrammingController::list'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+blog_creator.program.settings:
+  path: '/admin/config/blog-creator/program/settings'
+  defaults:
+    _title: 'Settings'
+    _form: '\Drupal\blog_creator\Form\ProgramBlogSettingsForm'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+blog_creator.load:
+  path: '/blog_creator/load/{offset}'
+  defaults:
+    _controller: '\Drupal\blog_creator\Controller\ProgramBlogTopicProgrammingController::load'
+  requirements:
+    _permission: 'administer blog creator settings'
+    offset: '\d+'
+
+# Ruta AJAX para reordenamiento (drag & drop).
+blog_creator.order:
+  path: '/admin/config/blog-creator/program/order'
+  defaults:
+    _controller: '\Drupal\blog_creator\Controller\ProgramBlogTopicProgrammingController::order'
+  requirements:
+    _permission: 'administer blog creator settings'
+    _method: 'POST'
+  options:
+    _csrf_token: TRUE
+
+# Ruta AJAX para eliminar un elemento de la lista.
+blog_creator.delete_confirm:
+  path: '/blog_creator/{id}/delete_confirm'
+  defaults:
+    _form: '\Drupal\blog_creator\Form\ProgramBlogDeleteConfirmForm'
+    _title: 'Delete theme'
+  requirements:
+    _permission: 'access content'
+  options:
+    _admin_route: TRUE
+
+# Ruta AJAX para agregar un nuevo elemento a la lista.
+blog_creator.add_topic:
+  path: '/blog_creator/add'
+  defaults:
+    _form: '\Drupal\blog_creator\Form\ProgramBlogAddTopicForm'
+    _title: 'Add theme'
+  requirements:
+    _permission: 'access content'
+  options:
+    _admin_route: TRUE
+
+#Ruta AJAX para editar un elemento de la lista.
+blog_creator.edit_topic:
+  path: '/blog_creator/{id}/edit'
+  defaults:
+    _form: '\Drupal\blog_creator\Form\ProgramBlogEditTopicForm'
+    _title: 'Edit theme'
+  requirements:
+    _permission: 'access content'
+  options:
+    _admin_route: TRUE
+
+# Subpestañas de generate Blog (solo visibles dentro de generate blog)
+
+blog_creator.generate.add:
+  path: '/admin/config/blog-creator/generate/add'
+  defaults:
+    _title: 'Add blog'
+    _form: '\Drupal\blog_creator\Form\GenerateBlogCreateTopicForm'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+blog_creator.generate.details:
+  path: '/admin/config/blog-creator/generate/details'
+  defaults:
+    _title: 'Details'
+    _controller: '\Drupal\blog_creator\Controller\BlogCreatorController::details'
+  requirements:
+    _permission: 'administer blog creator settings'
+
+# Ruta AJAX que verifica si la cola de generate blog se vacio actualizando la vista
+
+blog_creator.queue_status:
+  path: '/blog-queue-status'
+  defaults:
+    _controller: '\Drupal\blog_creator\Controller\BlogCreatorController::status'
+    _title: 'Estado de la cola de generate blogs'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+

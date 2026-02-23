@@ -1,0 +1,74 @@
+<?php
+
+/**
+ * @file
+ * blog_creator.module
+ */
+ 
+ use Drupal\user\Entity\User;
+ use Drupal\Core\Database\Query\SelectInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function blog_creator_theme($existing, $type, $theme, $path) {
+  return [
+    'blog_creator_list' => [
+      // Declaramos aquí todas las variables que pasamos al Twig.
+      'variables' => [
+        'topics'   => NULL,
+        'offset'   => NULL,
+        'add_form' => NULL,
+        'has_more' => NULL,
+        'limit'    => NULL,   
+      ],
+      // Nombre base de la plantilla (templates/blog-creator-list.html.twig).
+      'template' => 'blog-creator-list',
+      // Importante: indicamos la carpeta donde está el twig.
+      'path'     => $path . '/templates',
+    ],
+  ];
+}
+
+function blog_creator_cron() {
+  \Drupal::logger('blog_creator')->notice('INICIO');
+
+  // esta funcion verifica que el cron se ejecute desde la interfaz de usuario
+  // y no desde la linea de comandos (CLI). Si es desde la interfaz, no procesamos nuestra creacion .
+  // En produccion evita que se posece esta funcion cuando se llama a cron desde la interfaz de usuario.
+  // En desarrollo, si se quiere probar la funcion si usamos el cron de la interfaz de usuario por ende se debe comentar esta validacion.
+  
+  //if (php_sapi_name() !== 'cli') {
+  //  \Drupal::logger('blog_creator')->notice('Cron ejecutado desde interfaz. blog creator no se ejecuta.');
+  //  return;
+  //}
+
+
+
+  try {
+    // ¿ya corrio hoy? va despues de hasPending
+    $hasRunToday =  \Drupal::service('blog_creator.validator')->hasAlreadyRunToday();
+    if ($hasRunToday) {
+      \Drupal::logger('blog_creator')->notice('Ya corrimos hoy. No procesamos la cola.');
+    } else {
+      \Drupal::logger('blog_creator')->notice('No corrimos hoy. Procesamos la cola.');
+      // Procesamos la cola.
+      //validamos si se tiene todos los recursos para crear el blog
+      $executeProcess = \Drupal::service('blog_creator.manager')->validateProcessBlogs();
+      if ($executeProcess) {
+        \Drupal::logger('blog_creator')->notice('Si se cumplen las condiciones para crear blogs.');
+        \Drupal::service('blog_creator.manager')->programBlogCreate();
+      } else {
+        \Drupal::logger('blog_creator')->notice('No se cumplen las condiciones para crear blogs.');
+      }
+    }
+  } catch (\Throwable $e) {
+    \Drupal::logger('blog_creator')
+      ->error('Error en cron: @msg @trace', [
+        '@msg'   => $e->getMessage(),
+        '@trace' => $e->getTraceAsString(),
+      ]);
+  }
+  
+  \Drupal::logger('blog_creator')->notice('FINAL');
+}

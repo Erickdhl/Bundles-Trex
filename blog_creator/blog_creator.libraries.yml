@@ -1,0 +1,20 @@
+# modules/custom/blog_creator/blog_creator.libraries.yml
+blog_creator:
+  version: 1.x
+  css:
+    theme:
+      css/blog_creator.css: {}
+  js:
+    js/blog_creator.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
+    - core/drupal.ajax
+    - core/once
+    - core/drupal.dialog
+    - core/jquery.ui.dialog
+    - core/jquery.ui.position
+    - core/drupal.autocomplete
+    - core/jquery.ui.autocomplete
+    - core/drupal.dialog.ajax

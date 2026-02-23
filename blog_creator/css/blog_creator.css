@@ -1,0 +1,97 @@
+/* Cursor de “mover” sobre el botón */
+.mover {
+    cursor: move;
+  }
+  
+  /* Opacidad en la fila al arrastrar */
+  tr.dragging {
+    opacity: 0.6;
+  }
+  
+  /* Contenedor del formulario inline/modal */
+  #blog-creator-add-form-wrapper {
+    display: none;          /* Oculto por defecto hasta abrir el modal */
+    padding: 1em;           /* Espaciado interior */
+    background: #ffffff;    /* Fondo blanco para destacarlo */
+    border: 1px solid #ccc; /* Borde ligero al estilo de un modal */
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    max-width: 600px;       /* Ancho máximo del formulario */
+    margin: 0 auto;         /* Centrar dentro del dialog */
+  }
+  
+  /* Diálogo por encima del overlay */
+  .ui-dialog {
+    position: fixed !important;
+    z-index: 1001 !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+  }
+  
+  /* Overlay semitransparente detrás del modal */
+  .ui-widget-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    z-index: 1000 !important;
+    pointer-events: auto !important; /* El overlay atrapa los clicks */
+  }
+  
+  /* Ajustes para el contenido del diálogo */
+  .ui-dialog .ui-dialog-content {
+    padding: 1.5em !important;
+    background: #fff;
+  }
+  
+  /* Estilo de la barra de título del diálogo */
+  .ui-dialog .ui-dialog-titlebar {
+    background: #f5f5f5;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  /* Botón de cerrar más visible */
+  .ui-dialog .ui-dialog-titlebar-close {
+    background: transparent;
+    border: none;
+    font-size: 1.2em;
+    line-height: 1;
+  }
+  
+  /* Placeholder visible al reordenar (opcional) */
+  .ui-sortable-placeholder {
+    visibility: visible !important;
+    background: #f0f0f0;
+    min-height: 2em;
+  }
+  
+  /* Cuando modal esté abierto, deshabilita clicks y selecciones fuera del diálogo/overlay */
+  body.modal-open > :not(.ui-dialog):not(.ui-widget-overlay) {
+    pointer-events: none !important;
+    user-select: none !important;
+  }
+  
+  /* Overlay manual que bloquea toda la pantalla */
+ #custom-blog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8); /* Muy oscuro para notarlo bien */
+    z-index: 1000;
+    pointer-events: auto;         /* Atrapa todos los clicks */
+  }
+
+  /* Asegúrate de que el autocomplete siempre flote por encima del modal */
+  .ui-autocomplete {
+    z-index: 10010 !important;
+  }
+
+  /* En algunos casos Drupal le añade la clase ui-front */
+  .ui-autocomplete.ui-front {
+    z-index: 10010 !important;
+  }

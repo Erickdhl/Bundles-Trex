@@ -1,0 +1,54 @@
+# Ítem principal en Configuración
+blog_creator.admin:
+  title: 'Blog Creator'
+  description: 'Gestiona y automatiza la creación de blogs.'
+  route_name: blog_creator.dashboard
+  parent: system.admin_config
+  weight: 0
+
+# Subelementos directos en el menú de configuración
+blog_creator.menu.generate:
+  title: 'Generate Blog'
+  route_name: blog_creator.generate
+  parent: blog_creator.admin
+  weight: 1
+
+blog_creator.menu.program:
+  title: 'Program Blog'
+  route_name: blog_creator.program
+  parent: blog_creator.admin
+  weight: 2
+
+blog_creator.menu.config:
+  title: 'Configuration'
+  route_name: blog_creator.config
+  parent: blog_creator.admin
+  weight: 3
+
+# Submenús de Program Blog
+
+blog_creator.menu.program_list:
+  title: 'Topic Programming'
+  route_name: blog_creator.program.list
+  parent: blog_creator.menu.program
+  weight: 0
+
+blog_creator.menu.program_settings:
+  title: 'Settings'
+  route_name: blog_creator.program.settings
+  parent: blog_creator.menu.program
+  weight: 1
+
+# Submenús de Program Blog
+
+blog_creator.menu.generate_add:
+  title: 'Add blog'
+  route_name: blog_creator.generate.add
+  parent: blog_creator.menu.generate
+  weight: 0
+
+blog_creator.menu.generate_details:
+  title: 'Details'
+  route_name: blog_creator.generate.details
+  parent: blog_creator.menu.generate
+  weight: 1
